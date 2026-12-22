@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qamir Game — 15 ta bepul o'yin</title><meta name="description" content="Qamir Game: telefon va kompyuterda o'ynaladigan 15 ta o'yin va har haftalik chempionlar.">
+<meta name="theme-color" content="#0f6a6c"><link rel="icon" href="img/belgi.svg"><link rel="stylesheet" href="css/qamir.css"></head>
+<body>
+<header><a class="logo" href="index.html"><img src="img/belgi.svg" alt="" width="54" height="60"><span>Qamir Game</span></a>
+<div id="who"></div></header>
+<div class="ikat" aria-hidden="true"></div>
+<main>
+<p id="msg" role="status" hidden></p>
+<section id="games" aria-label="O'yinlar"></section>
+<section id="champ"><div class="head"><h2>Hafta kuchlilari</h2><label>Hafta <select id="wk"></select></label></div>
+<div class="cols"><div><h3>Umumiy reyting</h3><ol id="all"></ol><p class="small">Har bir o'yinda 1-o'rin 10 ball, 2-o'rin 9 ball, 10-o'rin 1 ball beradi. Hafta dushanba kuni yangilanadi.</p></div>
+<div class="scroll"><table><thead><tr><th>O'yin</th><th>1-o'rin</th><th>2-o'rin</th><th>3-o'rin</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+</main>
+<dialog id="dlg"><form id="f" novalidate>
+<button type="button" id="x" aria-label="Yopish">×</button><h2 id="dt">Ismingni yoz va o'yna</h2>
+<label id="ln">Ism<input name="name" autocomplete="nickname" maxlength="24"></label>
+<label id="ll">Login<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label>
+<label id="lp">Parol<input name="pass" type="password" maxlength="72"></label>
+<p id="err" role="alert"></p><button id="ok" class="btn">Boshlash</button><button type="button" id="sw"></button>
+<p class="small" id="priv">Sayt kirish vaqti, IP manzil va qurilma turini saqlaydi. Reytingda faqat isming ko'rinadi.</p></form></dialog>
+<script src="js/config.js"></script><script src="js/royxat.js"></script><script src="js/api.js"></script><script src="js/portal.js"></script>
+</body></html>
