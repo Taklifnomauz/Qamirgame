@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Qamir admin</title>
+<style>body{font:15px system-ui;margin:16px}.s{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}input,button,select{font:inherit;padding:6px}</style></head>
+<body><h1>Qamir Game admin</h1>
+<form id="f"><input type="password" id="p" placeholder="Parol" required> <button>Kirish</button></form>
+<p id="msg"></p><div id="out"></div>
+<script src="../js/config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,s)=>{ const e=document.createElement(t); if(s!=null) e.textContent=s; return e; };
+function jadval(nom,bosh,qator){
+  const t=el("table"), d=el("div"); d.className="s";
+  const row=(a,tag)=>{ const tr=el("tr"); a.forEach(v=>tr.append(el(tag,v))); t.append(tr); };
+  row(bosh,"th"); qator.forEach(r=>row(r,"td")); d.append(t);
+  $("out").append(el("h2",nom), qator.length?d:el("p","Hozircha ma'lumot yo'q"));
+}
+async function load(week){
+  $("msg").textContent="Yuklanmoqda...";
+  try {
+    if(!window.QAMIR_API) throw new Error("js/config.js to'ldirilmagan.");
+    const r=await fetch(window.QAMIR_API.replace(/\/+$/,"")+"/rest/v1/rpc/qamir",{ method:"POST", headers:{ apikey:window.QAMIR_KEY, "Content-Type":"application/json" }, body:JSON.stringify({ req:{ a:"admin", pass:$("p").value, week } }) });
+    const j=await r.json();
+    if(!r.ok||!j.ok) throw new Error(j.error||j.message||"Xatolik");
+    $("msg").textContent=""; $("f").hidden=true; $("out").replaceChildren();
+    const s=el("select"); j.weeks.forEach(w=>{ const o=el("option",w); o.selected=w===j.week; s.append(o); }); s.onchange=()=>load(s.value);
+    $("out").append("Hafta (dushanbadan): ",s);
+    jadval("Umumiy",["Ko'rsatkich","Soni"],[["Ro'yxatdan o'tganlar (jami)",j.users],["Shu haftada tashriflar",j.visits],["Turli qurilmalar (taxminan)",j.devices]]);
+    jadval("Qaysi o'yin qancha o'ynalgan",["O'yin","Odamlar","O'yinlar soni"],j.games);
+    jadval("Haftalik rekordlar",["O'yin","O'rin","Ism","Login","Rekord"],j.scores);
+  } catch(e){ $("msg").textContent=e.message; }
+}
+$("f").onsubmit=e=>{ e.preventDefault(); load(); };
+</script></body></html>
