@@ -9,8 +9,9 @@ window.Qamir = (() => {
   async function call(a, d = {}) {
     if (local) return Local[a] ? Local[a](d) : { ok:false, error:"Bu amal uchun server kerak." };
     try {
-      const r = await fetch(API, { method:"POST", body: JSON.stringify({ a, device:dev, token:S.get("token")||"", ...d }) });   // oddiy matn: CORS so'rovi soddalashadi
+      const r = await fetch(API.replace(/\/+$/,"")+"/rest/v1/rpc/qamir", { method:"POST", headers:{ "apikey":window.QAMIR_KEY, "Content-Type":"application/json" }, body: JSON.stringify({ req:{ a, device:dev, token:S.get("token")||"", ...d } }) });
       const j = await r.json();
+      if (!r.ok) return { ok:false, error:"Server xatosi: "+(j.message||r.status) };
       if (j.auth) { S.set("token", null); S.set("user", null); }
       return j;
     } catch(e) { return { ok:false, net:true, error:"Serverga ulanib bo'lmadi. Internetni tekshiring." }; }
