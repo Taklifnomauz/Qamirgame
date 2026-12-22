@@ -1,33 +1,71 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Qamir admin</title>
-<style>body{font:15px system-ui;margin:16px}.s{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}input,button,select{font:inherit;padding:6px}</style></head>
-<body><h1>Qamir Game admin</h1>
-<form id="f"><input type="password" id="p" placeholder="Parol" required> <button>Kirish</button></form>
-<p id="msg"></p><div id="out"></div>
-<script src="../js/config.js"></script>
+<style>
+:root{--bg:#0f6a6c;--card:#fff;--ink:#14272b;--mut:#64787c;--a:#c9293a;--b:#0f6a6c;--y:#ffc43d;--line:#e3eaea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px}h1{color:#fff;margin:8px 0 16px}h2{margin:0 0 14px;font-size:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:16px}.kpi .card{margin:0}
+.kpi b{display:block;font-size:30px;color:var(--a)}.kpi span{color:var(--mut)}
+.bar{display:grid;grid-template-columns:130px 1fr 90px;gap:10px;align-items:center;margin:8px 0}
+.track{background:var(--line);border-radius:8px;height:16px}.fill{height:100%;border-radius:8px;background:var(--b)}.bar:first-of-type .fill.top{background:var(--y)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:180px}.day{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.cols{display:flex;gap:3px;align-items:flex-end;height:130px}.cols i{width:14px;border-radius:4px 4px 0 0;background:var(--b)}.cols i+i{background:var(--a)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+input,select,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line)}button{background:var(--a);color:#fff;border:0;cursor:pointer}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}#msg{color:#fff}small{color:var(--mut)}
+</style></head>
+<body><main><h1>Qamir Game admin</h1>
+<form id="f" class="card"><input type="password" id="p" placeholder="Admin parol" required> <button>Kirish</button></form>
+<p id="msg"></p><div id="out"></div></main>
+<script src="../js/config.js"></script><script src="../js/royxat.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const el=(t,s)=>{ const e=document.createElement(t); if(s!=null) e.textContent=s; return e; };
-function jadval(nom,bosh,qator){
-  const t=el("table"), d=el("div"); d.className="s";
-  const row=(a,tag)=>{ const tr=el("tr"); a.forEach(v=>tr.append(el(tag,v))); t.append(tr); };
-  row(bosh,"th"); qator.forEach(r=>row(r,"td")); d.append(t);
-  $("out").append(el("h2",nom), qator.length?d:el("p","Hozircha ma'lumot yo'q"));
+const el=(t,c,s)=>{ const e=document.createElement(t); if(c) e.className=c; if(s!=null) e.textContent=s; return e; };
+const nom=id=>(OYINLAR.find(o=>o.id===id)||{nom:id}).nom;
+let data, tanlov="";
+function card(title){ const c=el("section","card"); c.append(el("h2","",title)); $("out").append(c); return c; }
+function table(c,head,rows){
+  if(!rows.length){ c.append(el("small","","Hozircha ma'lumot yo'q")); return; }
+  const t=el("table"), add=(a,tag)=>{ const tr=el("tr"); a.forEach(v=>tr.append(el(tag,"",v))); t.append(tr); };
+  add(head,"th"); rows.forEach(r=>add(r,"td")); c.append(t);
+}
+function draw(){
+  const j=data; $("out").replaceChildren();
+  const tools=el("div","tools"), hafta=el("select"), oyin=el("select"), yangi=el("button","","Yangilash");
+  j.weeks.forEach(w=>{ const o=el("option","","Hafta: "+w); o.value=w; o.selected=w===j.week; hafta.append(o); });
+  [["","Barcha o'yinlar"],...OYINLAR.map(o=>[o.id,o.nom])].forEach(([v,n])=>{ const o=el("option","",n); o.value=v; o.selected=v===tanlov; oyin.append(o); });
+  hafta.onchange=()=>load(hafta.value); oyin.onchange=()=>{ tanlov=oyin.value; draw(); }; yangi.onclick=()=>load(j.week);
+  tools.append(hafta,oyin,yangi); $("out").append(tools);
+  const jami=j.games.reduce((s,g)=>s+g[2],0), top=[...j.games].sort((a,b)=>b[2]-a[2])[0];
+  const kpi=el("div","kpi");
+  [[j.users,"Ro'yxatdan o'tganlar (jami)"],[j.visits,"Shu haftada tashriflar"],[j.devices,"Qurilmalar (taxminan)"],[jami,"Boshlangan o'yinlar"],[top?nom(top[0]):"—","Hafta mashhuri"]]
+    .forEach(([v,n])=>{ const c=el("div","card"); c.append(el("b","",v),el("span","",n)); kpi.append(c); });
+  $("out").append(kpi);
+
+  let c=card("O'yinlar mashhurligi (necha marta o'ynalgan)");
+  const list=OYINLAR.map(o=>{ const g=j.games.find(x=>x[0]===o.id)||[o.id,0,0]; return {n:o.nom,odam:g[1],marta:g[2]}; }).sort((a,b)=>b.marta-a.marta);
+  const max=Math.max(1,list[0].marta);
+  list.forEach(g=>{ const r=el("div","bar"), t=el("div","track"), f=el("div","fill"+(g.marta?" top":"")); f.style.width=g.marta/max*100+"%"; t.append(f); r.append(el("span","",g.n),t,el("small","",g.marta+" · "+g.odam+" kishi")); c.append(r); });
+
+  c=card("Kunlar bo'yicha"); c.append(el("small","","Yashil: o'yinlar, qizil: tashriflar"));
+  const days=el("div","days"), m=Math.max(1,...j.kunlar.flatMap(k=>[k.oyin,k.tashrif]));
+  j.kunlar.forEach((k,i)=>{ const d=el("div","day"), cols=el("div","cols"); [k.oyin,k.tashrif].forEach(v=>{ const b=el("i"); b.style.height=v/m*100+"%"; b.title=v; cols.append(b); }); d.append(cols,el("small","",k.oyin+" / "+k.tashrif),el("span","",["Du","Se","Ch","Pa","Ju","Sh","Ya"][i])); days.append(d); });
+  c.append(days);
+
+  table(card("Kim qaysi o'yinga kirgan"),["Ism","Login","O'yin","Necha marta","Oxirgi marta"],
+    j.kim.filter(k=>!tanlov||k.oyin===tanlov).map(k=>[k.ism,k.login,nom(k.oyin),k.marta,new Date(k.oxirgi).toLocaleString("ru",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})]));
+  table(card("Haftalik rekordlar"),["O'yin","O'rin","Ism","Login","Rekord"],
+    j.scores.filter(s=>!tanlov||s[0]===tanlov).map(s=>[nom(s[0]),...s.slice(1)]));
 }
 async function load(week){
   $("msg").textContent="Yuklanmoqda...";
   try {
-    if(!window.QAMIR_API) throw new Error("js/config.js to'ldirilmagan.");
-    const r=await fetch(window.QAMIR_API.replace(/\/+$/,"")+"/rest/v1/rpc/qamir",{ method:"POST", headers:{ apikey:window.QAMIR_KEY, "Content-Type":"application/json" }, body:JSON.stringify({ req:{ a:"admin", pass:$("p").value, week } }) });
+    const r=await fetch(window.QAMIR_API.replace(/\/+$/,"")+"/rest/v1/rpc/qamir_hisobot",{ method:"POST", headers:{ apikey:window.QAMIR_KEY, "Content-Type":"application/json" }, body:JSON.stringify({ parol:$("p").value, hafta:week||"" }) });
     const j=await r.json();
     if(!r.ok||!j.ok) throw new Error(j.error||j.message||"Xatolik");
-    $("msg").textContent=""; $("f").hidden=true; $("out").replaceChildren();
-    const s=el("select"); j.weeks.forEach(w=>{ const o=el("option",w); o.selected=w===j.week; s.append(o); }); s.onchange=()=>load(s.value);
-    $("out").append("Hafta (dushanbadan): ",s);
-    jadval("Umumiy",["Ko'rsatkich","Soni"],[["Ro'yxatdan o'tganlar (jami)",j.users],["Shu haftada tashriflar",j.visits],["Turli qurilmalar (taxminan)",j.devices]]);
-    jadval("Qaysi o'yin qancha o'ynalgan",["O'yin","Odamlar","O'yinlar soni"],j.games);
-    jadval("Haftalik rekordlar",["O'yin","O'rin","Ism","Login","Rekord"],j.scores);
+    data=j; $("msg").textContent=""; $("f").hidden=true; draw();
   } catch(e){ $("msg").textContent=e.message; }
 }
 $("f").onsubmit=e=>{ e.preventDefault(); load(); };
