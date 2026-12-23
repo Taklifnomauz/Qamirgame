@@ -43,7 +43,7 @@ window.Qamir = (() => {
     async logout() { await call("logout"); S.set("token", null); S.set("user", null); },
     // bitta brauzer oynasi = bitta kirish
     async visit() { let v; try { v = sessionStorage.getItem("qv"); sessionStorage.setItem("qv","1"); } catch(e){} if (!v) return call("visit", { screen:screen.width+"x"+screen.height, src:location.hostname }); },
-    begin(game) { play = null; wait = call("start", { game }).then(r => { if (r.ok) play = r.play; return r; }); return wait; },
+    begin(game) { play = null; wait = call("start", { game }).then(r => { if (r.ok) { play = r.play; const u = S.get("user"), a = S.get("plays") || {}; if (u) { const m = a[u.id] = a[u.id] || {}; m[game] = (m[game]||0) + 1; S.set("plays", a); } } return r; }); return wait; },
     async finish(score) { await wait; if (play == null) return { ok:false, error:"Natija saqlanmadi: serverga ulanib bo'lmadi." }; const p = play; play = null; return call("score", { play:p, score }); },
     guard(id) { if (!Q.user()) { location.replace("index.html#" + id); return false; } Q.visit(); return true; }
   };

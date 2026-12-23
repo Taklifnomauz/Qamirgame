@@ -10,7 +10,8 @@
 `js/config.js` faylida server manzilini yozing:
 
 ```js
-window.QAMIR_API = "https://sizning-domen.uz/api/index.php";
+window.QAMIR_API = "https://LOYIHA.supabase.co";
+window.QAMIR_KEY = "sb_publishable_...";
 ```
 
 Server HTTPS bilan ishlashi shart. Manzil bo'sh tursa, natijalar faqat o'yinchining o'z brauzerida saqlanadi.
