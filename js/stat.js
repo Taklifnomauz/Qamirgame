@@ -25,7 +25,11 @@ btn.onclick=async()=>{
   const bad=el("div","badges");
   for(const [ok,l] of [[tried>0,T[7]],[tried>=5,T[8]],[tried>=15,T[9]],[champ,T[10]]]) bad.append(el("span",ok?"on":"",(ok?"★ ":"☆ ")+l));
   const list=el("ul");
-  for(const o of OYINLAR){ const li=el("li"); li.append(el("span","",o.nom),el("small","",n[o.id]?n[o.id]+" "+T[5]:""),el("b","",r.best[o.id]?num(r.best[o.id]):"—")); list.append(li); }
+  for(const o of OYINLAR){ const li=el("li"); li.append(el("span","",o.nom),el("small","",n[o.id]?n[o.id]+" "+T[5]:""),el("b","",r.best[o.id]?num(r.best[o.id]):"—")); const s=el("a","ulash",r.best[o.id]?"📤":"");
+    if(r.best[o.id]){ const url=new URL("s/"+o.id+".html", location.href).href;
+      const k=r.best[o.id], txt={uz:`🎮 ${o.nom}\n🏆 Rekordim: ${k} ochko\n\n🔥 Meni yenga olasanmi?`,ru:`🎮 ${o.nom}\n🏆 Мой рекорд: ${k}\n\n🔥 Сможешь лучше?`,en:`🎮 ${o.nom}\n🏆 My best: ${k}\n\n🔥 Can you beat me?`}[til]||"";
+      s.href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt); s.target="_blank"; s.rel="noopener"; s.setAttribute("aria-label","Telegram: "+o.nom); }
+    li.append(s); list.append(li); }
   d.replaceChildren(el("h2","",u.name),nums,el("h3","",T[6]),bad,el("h3","",T[4]),list,el("p","small",T[12]),x);
   d.showModal();
 };

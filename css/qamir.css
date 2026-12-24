@@ -39,7 +39,7 @@ dialog.stat{background:#121838;color:#fff;padding:22px;width:min(440px,calc(100%
 .stat h2{font:800 22px Unbounded,sans-serif;overflow-wrap:anywhere}.stat h3{margin:18px 0 8px}
 .stat .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat .nums div{background:#1d2552;border-radius:12px;padding:10px;text-align:center}.stat .nums b{display:block;font-size:22px;color:#5ee7ff}.stat .nums span{font-size:12px}
 .badges{display:flex;flex-wrap:wrap;gap:8px}.badges span{padding:6px 10px;border-radius:9px;background:#1d2552;color:#7f8cbc;font-size:13px}.badges .on{background:#ffc53d;color:#1b1a26;font-weight:800}
-.stat ul{list-style:none;padding:0}.stat li{display:grid;grid-template-columns:1fr auto 80px;gap:10px;padding:7px 0;border-top:1px solid #ffffff1a}.stat li b{text-align:right;color:#5ee7ff}.stat li small{color:#b9c6ee}
+.stat ul{list-style:none;padding:0}.stat li{display:grid;grid-template-columns:1fr auto 64px 30px;gap:10px;padding:7px 0;border-top:1px solid #ffffff1a}.stat li b{text-align:right;color:#5ee7ff}.stat li small{color:#b9c6ee}
 .statx{width:100%;margin-top:14px;padding:13px;border-radius:11px;background:#2a336b;font-weight:700}
 .girlyanda{display:flex;justify-content:space-between;overflow:hidden;height:34px;margin-bottom:6px;background:radial-gradient(ellipse 50% 9px at 50% 0,#0000 90%,#8ea0d8 94%,#0000 100%) 0 0/34px 18px repeat-x}
 .girlyanda i{flex:0 0 11px;height:17px;margin:11px 11px 0;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 8px 2px var(--c),0 0 20px 6px var(--c);position:relative;animation:yonish 1.8s ease-in-out infinite}
@@ -50,3 +50,5 @@ dialog.stat{background:#121838;color:#fff;padding:22px;width:min(440px,calc(100%
 .yangi{text-align:center;margin-bottom:14px}.yangi h2{font:800 20px Unbounded,sans-serif}.yangi p{margin:6px 0 10px;color:#b9c6ee}
 .tg{display:inline-block;padding:11px 16px;border-radius:12px;background:#229ed9;color:#fff;font-weight:800;text-decoration:none}
 .eslatma{text-align:center;font-size:13px;color:#9aa8d8;margin-top:18px}
+dialog.stat{color-scheme:dark}.stat .ulash{text-decoration:none;text-align:center}
+.tbtn{background:#ffc53d;color:#1b1a26}.kunlar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kunlar span{white-space:pre-line;text-align:center;padding:8px 2px;border-radius:10px;background:#1d2552;color:#7f8cbc;font-size:13px}.kunlar .on{background:#ffc53d;color:#1b1a26;font-weight:800}
