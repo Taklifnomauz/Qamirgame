@@ -39,3 +39,20 @@ function kirit(t,fn,maxfiy){
   const d=el("dialog"), i=el("input"); i.type=maxfiy?"password":"text"; d.append(el("h2","",t),i,tugma("Tasdiqlash",()=>{ const v=i.value.trim(); d.remove(); if(v) fn(v); }),tugma("Bekor qilish",()=>d.remove()));
   document.body.append(d); d.showModal();
 }
+
+// Hozir saytda kim bor (har 15 soniyada yangilanadi)
+const jonli=el("section","card"); $("tools").before(jonli); jonli.append(el("h2","","Onlayn"),el("p","","Yuklanmoqda…"));
+let kimlar=[], olindi=0, band=false;
+const muddat=s=>(s>=60?Math.floor(s/60)+" daq ":"")+Math.floor(s%60)+" s";
+function chiz(){
+  const otdi=(Date.now()-olindi)/1000;
+  jonli.replaceChildren(el("h2","","🟢 Hozir saytda: "+kimlar.length+" kishi"),...kimlar.map(([ism,o,s])=>el("p","",(ism||"Mehmon")+" — "+(o?nom(o):"Bosh sahifa")+" · "+muddat((+s||0)+otdi))));
+}
+async function onlayn(){
+  if(band||$("app").hidden||document.hidden) return; band=true;
+  try{ const j=await rpc("qamir_onlayn",{parol}); kimlar=j.kim; olindi=Date.now(); chiz(); }
+  catch(e){ olindi=0; jonli.replaceChildren(el("h2","","Onlayn"),el("p","",e.message)); }
+  band=false;
+}
+setInterval(onlayn,3000); setInterval(()=>{ if(olindi) chiz(); },1000);
+new MutationObserver(onlayn).observe($("app"),{attributes:true,attributeFilter:["hidden"]});
