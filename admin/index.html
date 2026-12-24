@@ -80,4 +80,4 @@ function list(){
   } else table(card("Haftalik rekordlar"),["O'yin","O'rin","Ism","Login","Rekord"],j.scores.filter(s=>(!oyin||s[0]===oyin)&&has(s[2],s[3])).map(s=>[nom(s[0]),...s.slice(1)]));
 }
 $("f").onsubmit=async e=>{ e.preventDefault(); parol=$("p").value; $("ferr").textContent="Yuklanmoqda…"; try{ await load(); $("f").hidden=true; $("app").hidden=false; }catch(x){ $("ferr").textContent=x.message; } };
-</script></body></html>
+</script><script src="plus.js"></script></body></html>

@@ -20,3 +20,4 @@ ol{list-style:none;padding:0;margin-top:5px}li{display:flex;justify-content:spac
 #go{width:100%;margin-top:16px;padding:15px;border-radius:12px;background:#d8394a;font:800 18px Unbounded,sans-serif;box-shadow:0 4px 0 #861c2a}#go:active{transform:translateY(3px);box-shadow:0 1px 0 #861c2a}#go:disabled{opacity:.6}
 .row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1;text-align:center;padding:11px 6px;border-radius:10px;background:#393548;font-weight:700;font-size:15px}
 #pause{position:fixed;inset:0;margin:auto;width:260px;height:76px;border-radius:14px;background:#d8394a;font-weight:800;font-size:18px}
+.rang-oltin{color:#ffc53d!important}.rang-muz{color:#5ee7ff!important}.rang-olov{color:#ff7a45!important}.ramka-neon{box-shadow:0 0 0 2px #ff4fa3,0 0 10px #ff4fa3;border-radius:6px;padding:0 5px}.ramka-qor{box-shadow:0 0 0 2px #eaf6ff,0 0 10px #9fd8ff;border-radius:6px;padding:0 5px}

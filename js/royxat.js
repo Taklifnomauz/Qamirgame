@@ -14,5 +14,6 @@ window.OYINLAR = [
  {id:"ilon",    nom:"Ilon",           how:"Surib yoki strelkalar bilan boshqar. Anorni ye, devorga va o'zingga urilma."},
  {id:"gisht",   nom:"G'isht buzar",   how:"Taxtachani sur, to'pni tushirma. G'ishtlardan tushgan sovg'alarni tut."},
  {id:"juft",    nom:"Qo'shaloq",      how:"Surib bir xil sonlarni qo'sh. Joy qolmasa, o'yin tugaydi."},
- {id:"kuy",     nom:"Kuy xotira",     how:"Yongan ranglarni eslab qol va xuddi shu tartibda bos."}
+ {id:"kuy",     nom:"Kuy xotira",     how:"Yongan ranglarni eslab qol va xuddi shu tartibda bos."},
+ {id:"qor", nom:"Qor otishma", how:"Qorbobolarga qor ot: bosgan joyingga uchadi. Sovg'a +30. Do'ppili do'stingga tegma!"}
 ];

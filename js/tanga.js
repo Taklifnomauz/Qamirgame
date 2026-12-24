@@ -13,8 +13,9 @@ Qamir.finish=async s=>{ const r=await finish(s); if(r.ok) rpc(); return r; };
 addEventListener("DOMContentLoaded",()=>{
   const main=document.querySelector("main"); if(!main||!document.querySelector("header")) return;
   const make=(t,c,s)=>{ const e=document.createElement(t); e.className=c||""; if(s!=null) e.textContent=s; return e; };
-  const btn=make("button","statbtn tbtn","🪙 Tanga va vazifalar"), d=make("dialog","stat");
-  btn.type="button"; main.prepend(btn); document.body.append(d);
+  const btn=make("button","statbtn tbtn","Tanga va vazifalar"), d=make("dialog","stat");
+  btn.type="button"; btn.prepend(make("img","coin")); btn.firstChild.src="img/tanga.svg"; btn.firstChild.alt=""; main.prepend(btn); document.body.append(d);
+  const coin=()=>{ const i=make("img","coin"); i.src="img/tanga.svg"; i.alt=""; return i; };
   const show=j=>{
     const kunlar=make("div","kunlar");
     [10,15,20,25,30,40,60].forEach((v,i)=>kunlar.append(make("span",i<j.kun?"on":"",(i+1)+"-kun\n+"+v)));
@@ -24,13 +25,14 @@ addEventListener("DOMContentLoaded",()=>{
       const li=make("li"), n=j.vazifa[i];
       li.append(make("span","",t),make("small","",n+"/"+k),make("b","",n>=k?"✅":"+20")); list.append(li);
     });
+    const h=make("h2","",j.jami+" tanga"); h.prepend(coin());
     const x=make("button","statx","Yopish"); x.onclick=()=>d.close();
-    d.replaceChildren(make("h2","","🪙 "+j.jami+" tanga"),make("h3","","Kunlik mukofot"),kunlar,make("h3","","Bugungi vazifalar"),list,make("p","small","Har yangi o‘yinga +5 tanga (kuniga 25 gacha)."),x);
+    d.replaceChildren(h,make("h3","","Kunlik mukofot"),kunlar,make("h3","","Bugungi vazifalar"),list,make("p","small","Har yangi o‘yinga +5 tanga (kuniga 25 gacha)."),x);
     if(!d.open) d.showModal();
   };
   const load=async open=>{
     const j=await rpc(); if(!j) return false;
-    btn.textContent="🪙 "+j.jami+" · Vazifalar";
+    btn.replaceChildren(coin(), j.jami+" · Vazifalar");
     if(open||(j.yangi>0)) show(j);
     return true;
   };
