@@ -32,8 +32,12 @@ addEventListener("DOMContentLoaded",()=>{
   const h=Math.floor((end-t)/3600e3);
   const box=make("div","yangi");
   if((now.getMonth()===11)||(now.getMonth()===0&&now.getDate()<15)){
-    header.after(make("div","girlyanda","🔴 🟡 🟢 🔵 ".repeat(12)));
-    box.append(make("h2","",T[4]));
+    const gir=make("div","girlyanda"); gir.setAttribute("aria-hidden","true");
+    for(let i=0;i<60;i++) gir.append(document.createElement("i"));
+    header.after(gir);
+    const kun=Math.round((Date.UTC(2027,0,1)-Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))/864e5);
+    const S={uz:`🎄 Yangi yilgacha ${kun} kun qoldi!`,ru:`🎄 До Нового года: ${kun} дн.`,en:`🎄 ${kun} days until New Year!`};
+    box.append(make("h2","",kun>0?S[til]||S.uz:T[4]));
   }
   box.append(make("p","",T[3](Math.floor(h/24),h%24)));
   const tg=make("a","tg",T[0]); tg.href="https://t.me/Qamirgame"; tg.target="_blank"; tg.rel="noopener";
