@@ -57,3 +57,7 @@ dialog.stat{color-scheme:dark}.stat .ulash{text-decoration:none;text-align:cente
 .stat li.mol{grid-template-columns:1fr auto}.sot{padding:8px 12px;border-radius:9px;background:#ffc53d;color:#1b1a26;font-weight:800}.sot:disabled{opacity:.6}.yangilik{padding-left:20px!important;list-style:disc!important;margin-top:10px}
 .rang-oltin{color:#ffc53d!important}.rang-muz{color:#5ee7ff!important}.rang-olov{color:#ff7a45!important}.ramka-neon{box-shadow:0 0 0 2px #ff4fa3,0 0 10px #ff4fa3;border-radius:6px;padding:0 5px}.ramka-qor{box-shadow:0 0 0 2px #eaf6ff,0 0 10px #9fd8ff;border-radius:6px;padding:0 5px}
 .hammasi{display:block;margin-top:12px;padding:13px;border-radius:11px;background:#229ed9;color:#fff;font-weight:800;text-align:center;text-decoration:none}
+.nobayram .girlyanda,.nobayram .yangi h2,.nobayram #qor{display:none}
+.elon{background:#1d2552;border-radius:12px;padding:10px;color:#fff!important}
+[data-av]::before{content:attr(data-av) " "}
+.lenta{position:fixed;left:10px;right:10px;bottom:14px;z-index:40;background:#d6246e;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:800}

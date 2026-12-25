@@ -14,7 +14,7 @@ addEventListener("DOMContentLoaded",async()=>{
     if(e.children.length>1) return;
     const n=[...e.childNodes].find(c=>c.nodeType===3); if(!n) return;
     const v=bezak[n.textContent.replace(/^\s*\d+\.\s*/,"").trim()]; if(!v) return;
-    if(v[0]) e.classList.add("rang-"+v[0]); if(v[1]) e.classList.add("ramka-"+v[1]);
+    if(v[2]) e.dataset.av=v[2]; if(v[0]) e.classList.add("rang-"+v[0]); if(v[1]) e.classList.add("ramka-"+v[1]);
   });
   if(Object.keys(bezak).length){ boya(); new MutationObserver(boya).observe(document.body,{childList:true,subtree:true}); }
 
@@ -40,10 +40,10 @@ addEventListener("DOMContentLoaded",async()=>{
     b.onclick=async()=>{ b.disabled=true; const r=await qamirDokon("taklif",t.value); p.textContent=r&&r.ok?"Rahmat, taklifingiz qabul qilindi!":(r&&r.error)||"Yuborilmadi."; if(r&&r.ok) t.value=""; b.disabled=false; };
     open("Taklif yuborish",t,p,b);
   };
-  main.append(make("p","eslatma","Qamir Game v1.1"));
-  if(Qamir.S.get("versiya")!=="1.1"){
-    const ul=make("ul","yangilik"); ["Tanga va kunlik mukofot","Kunlik vazifalar","Yangi yutuqlar","Do‘kon","Yangi o‘yin: Qor otishma","Taklif yuborish","Rekordlarni ulashish"].forEach(s=>ul.append(make("li","",s)));
-    open("Nima yangi? v1.1",ul); Qamir.S.set("versiya","1.1");
+  main.append(make("p","eslatma","Qamir Game v1.2"));
+  if(Qamir.S.get("versiya")!=="1.2"){
+    const ul=make("ul","yangilik"); ["Duel","G‘oliblar zali","Hafta o‘yini","Avatar va akkauntni tiklash","Rekord urilsa xabar","O‘yin qo‘llanmasi"].forEach(s=>ul.append(make("li","",s)));
+    open("Nima yangi? v1.2",ul); Qamir.S.set("versiya","1.2");
   }
 });
 })();
